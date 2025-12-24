@@ -179,13 +179,9 @@ int main (void) {
     cout << "restrict 6" << endl;
  
     // k i j
-    g = restrict_type_1(g, 0, 0, 0);
     g = restrict_type_1(g, 1, 1, 2);
     g = restrict_type_1(g, 2, 2, 5);
-    g = restrict_type_1(g, 3, 3, 3);
-    g = restrict_type_1(g, 0, 4, 4);
     g = restrict_type_1(g, 1, 5, 5);
- 
     g = restrict_type_1(g, 2, 6, 6);
     g = restrict_type_1(g, 3, 7, 7);
     g = restrict_type_1(g, 2, 0, 8);
@@ -205,11 +201,11 @@ int main (void) {
     cout << "restrict 2" << endl;
  
     // k1 j1 k2 j2 сосед | объект
-    g = restrict_type_3(g,  0, 0, 1, 2); // справа
-    g = restrict_type_3(g,  1, 7, 0, 7);
-    g = restrict_type_3(g,  3, 3, 1, 4);
-    g = restrict_type_3(g,  3, 4, 1, 3, false); // справа-снизу
-    g = restrict_type_3(g,  3, 0, 1, 4, false);
+    g = restrict_type_3(g, 0, 0, 1, 2); // справа
+    g = restrict_type_3(g, 1, 7, 0, 7);
+    g = restrict_type_3(g, 3, 3, 1, 4);
+    g = restrict_type_3(g, 3, 4, 1, 3, false); // справа-снизу
+    g = restrict_type_3(g, 3, 0, 1, 4, false);
  
     cout << "restrict 3" << endl;
  
@@ -222,7 +218,7 @@ int main (void) {
     g = restrict_type_5(g);
     cout << "restrict 5" << endl;
  
-    out.open ("out2.txt");
+    out.open ("out.txt");
     long long satcount = (long long)bdd_satcount(g);
     cout << satcount << " solutions\n" << endl;
     out << satcount << " solutions:\n" << endl;
@@ -231,4 +227,3 @@ int main (void) {
  
     return 0;
 }
- 

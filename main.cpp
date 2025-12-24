@@ -33,8 +33,6 @@ bdd propBdd[PROPERTY_COUNT][OBJECT_COUNT][MAX_PROPERTY_VALUE];
 // Массив для хранения текущего решения при выводе
 char solutionVars[TOTAL_BOOL_VARS];
 
-// ===================== Функции поиска соседей =====================
-
 // Возвращает индекс правого соседа или OBJECT_COUNT если соседа нет
 unsigned getRightNeighbor(unsigned objectIndex)
 {
@@ -52,8 +50,6 @@ unsigned getRightDownNeighbor(unsigned objectIndex)
         return OBJECT_COUNT;
     return objectIndex + GRID_SIZE + 1;
 }
-
-// ===================== Функции вывода решений =====================
 
 // Выводит одно решение в файл
 void printSolution(void)
@@ -119,7 +115,6 @@ void satCallback(char *varset, int size)
     buildSolutions(varset, size, 0);
 }
 
-// ===================== Инициализация BDD =====================
 
 // Создаёт BDD-формулы для всех комбинаций свойство-объект-значение
 void initPropertyBdds()
@@ -256,7 +251,6 @@ bdd constraintValidRange(bdd formula)
     return formula;
 }
 
-// ===================== Главная функция =====================
 
 int main(void)
 {
@@ -281,7 +275,7 @@ int main(void)
 
     // Ограничение 6: значения свойств в допустимом диапазоне
     formula = constraintValidRange(formula);
-    cout << "Constraint 6: Valid range applied" << endl;
+    cout << u8"Ограничение 6: диапазон значений применён" << endl;
 
     // Ограничение 1: фиксированные значения (prop, obj, val)
     formula = constraintFixedValue(formula, 1, 1, 2);
@@ -293,7 +287,7 @@ int main(void)
     formula = constraintFixedValue(formula, 1, 0, 8);
 
     formula = constraintFixedValue(formula, 1, 2, 0);
-    cout << "Constraint 1: Fixed values applied" << endl;
+    cout << u8"Ограничение 1: фиксированные значения применены" << endl;
 
     // Ограничение 2: эквивалентность свойств (prop1, val1, prop2, val2)
     formula = constraintEquivalence(formula, 2, 2, 3, 2);
@@ -304,7 +298,7 @@ int main(void)
     formula = constraintEquivalence(formula, 2, 4, 3, 4);
     formula = constraintEquivalence(formula, 3, 8, 0, 8);
     formula = constraintEquivalence(formula, 0, 2, 1, 2);
-    cout << "Constraint 2: Equivalences applied" << endl;
+    cout << u8"Ограничение 2: эквивалентности применены" << endl;
 
     /*
       0 1 2
@@ -318,24 +312,24 @@ int main(void)
     formula = constraintNeighborEquiv(formula, 3, 3, 1, 4);        // Правый сосед
     formula = constraintNeighborEquiv(formula, 3, 4, 1, 3, false); // Сосед справа-снизу
     formula = constraintNeighborEquiv(formula, 3, 0, 1, 4, false); // Сосед справа-снизу
-    cout << "Constraint 3: Neighbor equivalences applied" << endl;
+    cout << u8"Ограничение 3: эквивалентности соседей применены" << endl;
 
     // Ограничение 4: связь с любым соседом (prop1, val1, prop2, val2)
     formula = constraintAnyNeighbor(formula, 2, 3, 3, 6);
     formula = constraintAnyNeighbor(formula, 0, 4, 3, 2);
     formula = constraintAnyNeighbor(formula, 0, 1, 1, 7);
-    cout << "Constraint 4: Any neighbor constraints applied" << endl;
+    cout << u8"Ограничение 4: условия для любого соседа применены" << endl;
 
     // Ограничение 5: уникальность значений
     formula = constraintUniqueness(formula);
-    cout << "Constraint 5: Uniqueness applied" << endl;
+    cout << u8"Ограничение 5: применено условие уникальности" << endl;
 
     // Вывод результатов
     outputFile.open("out.txt");
     long long solutionCount = (long long)bdd_satcount(formula);
-    cout << solutionCount << " solutions found\n"
+    cout << solutionCount << u8" решений найдено\n"
          << endl;
-    outputFile << solutionCount << " solutions:\n"
+    outputFile << solutionCount << u8" решений:\n"
                << endl;
 
     if (solutionCount > 0)
